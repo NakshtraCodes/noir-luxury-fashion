@@ -52,6 +52,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -60,6 +62,7 @@ body {
   color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2739,5 +2742,220 @@ section[id] {
 @media (max-width: 900px) {
   .checkout-page-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+/* ===========================
+   COMPREHENSIVE RESPONSIVE POLISH
+   =========================== */
+@media (hover: none), (max-width: 768px) {
+  /* Make touch actions immediately accessible without hover */
+  .product-card__quick-add {
+    transform: translateY(0);
+    padding: 0.7rem var(--space-md);
+  }
+
+  .product-card__wishlist {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .subpage {
+    padding-top: 68px;
+  }
+
+  section[id] {
+    scroll-margin-top: 68px;
+  }
+
+  .mobile-menu {
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  .mobile-menu a {
+    font-size: clamp(1.65rem, 6vw, 2.3rem);
+  }
+
+  .pdp-media {
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 100svh;
+    min-height: 580px;
+  }
+
+  .products-section,
+  .editorial-section,
+  .newsletter-section,
+  .about-pillars,
+  .about-ateliers {
+    padding: var(--space-3xl) 0;
+  }
+
+  .footer {
+    padding: var(--space-3xl) 0 var(--space-xl);
+  }
+
+  .footer__grid {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .page-hero {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .products-filter {
+    margin-bottom: var(--space-xl);
+  }
+
+  .lookbook-chapters {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .lookbook-chapter {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .lookbook-chapter__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .editorial-panel__content {
+    left: var(--space-lg);
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+
+  .editorial-panel__img {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: var(--space-md);
+  }
+
+  .navbar__logo {
+    font-size: 1.35rem;
+    letter-spacing: 0.2em;
+  }
+
+  .navbar__actions {
+    gap: 0.35rem;
+  }
+
+  .navbar__icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero__content {
+    padding: 0 var(--space-md) var(--space-2xl);
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero__actions {
+    gap: var(--space-md);
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    padding: 0.85rem 1.4rem;
+    font-size: 0.68rem;
+  }
+
+  .products-grid {
+    gap: var(--space-md);
+  }
+
+  .collections-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-select {
+    width: 100%;
+  }
+
+  .product-modal-overlay,
+  .info-modal-overlay {
+    padding: var(--space-md);
+  }
+
+  .product-modal__content,
+  .info-modal,
+  .checkout-order-box {
+    padding: var(--space-lg);
+  }
+
+  .cart-drawer__header,
+  .cart-drawer__body,
+  .cart-drawer__footer {
+    padding: var(--space-lg);
+  }
+
+  .pdp-tab-buttons {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .footer__legal {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn-primary,
+  .hero__actions .btn-ghost {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .checkout-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .wishlist-card-actions {
+    flex-direction: column;
+  }
+
+  .lookbook-chapter__actions {
+    flex-direction: column;
+  }
+
+  .lookbook-chapter__actions .btn-primary,
+  .lookbook-chapter__actions .btn-ghost {
+    width: 100%;
+    justify-content: center;
   }
 }
