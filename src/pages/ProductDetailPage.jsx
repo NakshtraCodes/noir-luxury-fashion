@@ -9,14 +9,22 @@ export default function ProductDetailPage({
   onOpenInfo,
 }) {
   const product = products.find((p) => p.id === Number(productId)) || products[0];
-  const { addItem, wishlist, toggleWishlist } = useCart();
+  const { addItem, isWishlisted, getWishlistSize, toggleWishlist, updateWishlistSize } = useCart();
+  const savedSize = getWishlistSize(product.id);
   const [selectedSize, setSelectedSize] = useState(
-    product.sizes.includes('M') ? 'M' : product.sizes[0]
+    savedSize || (product.sizes.includes('M') ? 'M' : product.sizes[0])
   );
   const [activeTab, setActiveTab] = useState('fabric');
 
-  const wishlisted = wishlist.includes(product.id);
+  const wishlisted = isWishlisted(product.id);
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
+
+  const handleSelectSize = (size) => {
+    setSelectedSize(size);
+    if (wishlisted) {
+      updateWishlistSize(product.id, size);
+    }
+  };
 
   return (
     <div className="subpage">
@@ -85,7 +93,7 @@ export default function ProductDetailPage({
                     key={size}
                     type="button"
                     className={`size-option${selectedSize === size ? ' active' : ''}`}
-                    onClick={() => setSelectedSize(size)}
+                    onClick={() => handleSelectSize(size)}
                     aria-pressed={selectedSize === size}
                   >
                     {size}
@@ -100,14 +108,14 @@ export default function ProductDetailPage({
                 className="modal-add-btn"
                 onClick={() => addItem(product, selectedSize)}
               >
-                Add to Bag — ₹{product.price}
+                Add to Bag ({selectedSize}) — ₹{product.price}
               </button>
               <button
                 type="button"
                 className={`pdp-wishlist-btn${wishlisted ? ' active' : ''}`}
-                onClick={() => toggleWishlist(product.id)}
+                onClick={() => toggleWishlist(product.id, selectedSize)}
               >
-                {wishlisted ? 'Saved in Wishlist ♥' : 'Save to Wishlist ♡'}
+                {wishlisted ? `Saved in Wishlist (${selectedSize}) ♥` : `Save to Wishlist (${selectedSize}) ♡`}
               </button>
             </div>
 

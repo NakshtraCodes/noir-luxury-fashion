@@ -2,8 +2,12 @@ import { useState, useEffect } from 'react';
 import { useCart } from '../context/useCart';
 
 export default function ProductModal({ product, onClose, onViewFullPage }) {
-  const { addItem } = useCart();
-  const [selectedSize, setSelectedSize] = useState(product.sizes[1] || product.sizes[0]);
+  const { addItem, isWishlisted, getWishlistSize, toggleWishlist, updateWishlistSize } = useCart();
+  const savedSize = getWishlistSize(product.id);
+  const [selectedSize, setSelectedSize] = useState(
+    savedSize || (product.sizes.includes('M') ? 'M' : product.sizes[0])
+  );
+  const wishlisted = isWishlisted(product.id);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -12,6 +16,13 @@ export default function ProductModal({ product, onClose, onViewFullPage }) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
+
+  const handleSelectSize = (size) => {
+    setSelectedSize(size);
+    if (wishlisted) {
+      updateWishlistSize(product.id, size);
+    }
+  };
 
   const handleAdd = () => {
     addItem(product, selectedSize);
@@ -78,7 +89,7 @@ export default function ProductModal({ product, onClose, onViewFullPage }) {
                   key={size}
                   type="button"
                   className={`size-option${selectedSize === size ? ' active' : ''}`}
-                  onClick={() => setSelectedSize(size)}
+                  onClick={() => handleSelectSize(size)}
                   id={`size-${product.id}-${size}`}
                   aria-pressed={selectedSize === size}
                 >
@@ -88,7 +99,7 @@ export default function ProductModal({ product, onClose, onViewFullPage }) {
             </div>
           </div>
 
-          {/* Add to Cart + Full Page */}
+          {/* Add to Cart + Wishlist + Full Page */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', marginTop: 'auto' }}>
             <button
               type="button"
@@ -96,7 +107,14 @@ export default function ProductModal({ product, onClose, onViewFullPage }) {
               onClick={handleAdd}
               id={`modal-add-${product.id}`}
             >
-              Add to Cart — ₹{product.price}
+              Add to Cart ({selectedSize}) — ₹{product.price}
+            </button>
+            <button
+              type="button"
+              className={`pdp-wishlist-btn${wishlisted ? ' active' : ''}`}
+              onClick={() => toggleWishlist(product.id, selectedSize)}
+            >
+              {wishlisted ? `Saved in Wishlist (${selectedSize}) ♥` : `Save to Wishlist (${selectedSize}) ♡`}
             </button>
             {onViewFullPage && (
               <button

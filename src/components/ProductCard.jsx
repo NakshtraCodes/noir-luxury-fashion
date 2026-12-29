@@ -2,26 +2,31 @@ import { useState } from 'react';
 import { useCart } from '../context/useCart';
 
 export default function ProductCard({ product, onOpenModal }) {
-  const { addItem, wishlist, toggleWishlist } = useCart();
+  const { addItem, isWishlisted, getWishlistSize, toggleWishlist, updateWishlistSize } = useCart();
+  const savedSize = getWishlistSize(product.id);
   const [quickSize, setQuickSize] = useState(
-    product.sizes.includes('M') ? 'M' : product.sizes[0]
+    savedSize || (product.sizes.includes('M') ? 'M' : product.sizes[0])
   );
 
-  const wishlisted = wishlist.includes(product.id);
+  const wishlisted = isWishlisted(product.id);
+  const activeSize = wishlisted && savedSize ? savedSize : quickSize;
 
   const handleQuickAdd = (e) => {
     e.stopPropagation();
-    addItem(product, quickSize);
+    addItem(product, activeSize);
   };
 
   const handleWishlist = (e) => {
     e.stopPropagation();
-    toggleWishlist(product.id);
+    toggleWishlist(product.id, activeSize);
   };
 
   const handleSizeSelect = (e, size) => {
     e.stopPropagation();
     setQuickSize(size);
+    if (wishlisted) {
+      updateWishlistSize(product.id, size);
+    }
   };
 
   return (
@@ -56,7 +61,7 @@ export default function ProductCard({ product, onOpenModal }) {
           type="button"
           className={`product-card__wishlist${wishlisted ? ' active' : ''}`}
           onClick={handleWishlist}
-          aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-label={wishlisted ? 'Remove from wishlist' : `Save ${product.name} size ${activeSize} to wishlist`}
           aria-pressed={wishlisted}
           id={`wishlist-${product.id}`}
         >
@@ -78,9 +83,9 @@ export default function ProductCard({ product, onOpenModal }) {
           className="product-card__quick-add"
           onClick={handleQuickAdd}
           id={`quick-add-${product.id}`}
-          aria-label={`Quick add ${product.name} size ${quickSize} to cart`}
+          aria-label={`Quick add ${product.name} size ${activeSize} to cart`}
         >
-          + Add to Cart ({quickSize})
+          + Add to Cart ({activeSize})
         </button>
       </div>
 
@@ -96,13 +101,13 @@ export default function ProductCard({ product, onOpenModal }) {
             ₹{product.price}
           </p>
           <div className="product-card__sizes" aria-label="Available sizes">
-            {product.sizes.slice(0, 4).map((s) => (
+            {product.sizes.map((s) => (
               <button
                 key={s}
                 type="button"
-                className={`size-dot${quickSize === s ? ' active' : ''}`}
+                className={`size-dot${activeSize === s ? ' active' : ''}`}
                 aria-label={`Select size ${s}`}
-                aria-pressed={quickSize === s}
+                aria-pressed={activeSize === s}
                 onClick={(e) => handleSizeSelect(e, s)}
               >
                 {s}

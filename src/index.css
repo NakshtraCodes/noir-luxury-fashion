@@ -2709,6 +2709,39 @@ section[id] {
 }
 
 /* Wishlist & Checkout Page */
+.wishlist-size-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.wishlist-size-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light-gray);
+}
+
+.wishlist-size-label strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.wishlist-size-pills {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.wishlist-size-pills .size-dot {
+  width: 26px;
+  height: 26px;
+  font-size: 0.58rem;
+}
+
 .wishlist-card-actions {
   display: flex;
   gap: var(--space-sm);
