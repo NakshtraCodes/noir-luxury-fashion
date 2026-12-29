@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { products } from '../data/products';
 import { useCart } from '../context/useCart';
 import ProductCard from '../components/ProductCard';
@@ -14,10 +14,6 @@ export default function ProductDetailPage({
     product.sizes.includes('M') ? 'M' : product.sizes[0]
   );
   const [activeTab, setActiveTab] = useState('fabric');
-
-  useEffect(() => {
-    setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
-  }, [product]);
 
   const wishlisted = wishlist.includes(product.id);
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);

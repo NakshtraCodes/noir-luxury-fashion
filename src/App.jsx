@@ -205,6 +205,7 @@ function AppContent() {
       const productId = currentPath.replace('/product/', '');
       return (
         <ProductDetailPage
+          key={productId}
           productId={productId}
           onNavigatePage={navigatePage}
           onOpenInfo={setInfoPageKey}
