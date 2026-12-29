@@ -253,21 +253,23 @@ function AppContent() {
   };
 
   return (
-    <div className="page-enter">
-      <Navbar
-        currentPath={currentPath}
-        activeSection={activeSection}
-        activeFilter={activeFilter}
-        onNavigate={handleNavigate}
-        onNavigatePage={navigatePage}
-        onOpenSearch={() => setSearchOpen(true)}
-      />
-      <main>{renderMain()}</main>
-      <Footer
-        onSelectCategory={handleSelectCategory}
-        onNavigate={handleNavigate}
-        onOpenInfo={setInfoPageKey}
-      />
+    <>
+      <div className="page-enter">
+        <Navbar
+          currentPath={currentPath}
+          activeSection={activeSection}
+          activeFilter={activeFilter}
+          onNavigate={handleNavigate}
+          onNavigatePage={navigatePage}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
+        <main>{renderMain()}</main>
+        <Footer
+          onSelectCategory={handleSelectCategory}
+          onNavigate={handleNavigate}
+          onOpenInfo={setInfoPageKey}
+        />
+      </div>
       <CartDrawer onOpenCheckoutPage={() => navigatePage('/checkout')} />
       {modalProduct && (
         <ProductModal
@@ -287,7 +289,7 @@ function AppContent() {
         onClose={() => setInfoPageKey(null)}
       />
       <ToastManager />
-    </div>
+    </>
   );
 }
 
