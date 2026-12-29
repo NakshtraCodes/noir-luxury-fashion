@@ -10,7 +10,7 @@ const INITIAL_FORM = {
   paymentMethod: 'card',
 };
 
-export default function CartDrawer() {
+export default function CartDrawer({ onOpenCheckoutPage }) {
   const { items, isOpen, setIsOpen, removeItem, updateQty, clearCart, total, count } = useCart();
   const [step, setStep] = useState('cart'); // 'cart' | 'checkout' | 'confirmed'
   const [form, setForm] = useState(INITIAL_FORM);
@@ -313,6 +313,19 @@ export default function CartDrawer() {
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </button>
+                {onOpenCheckoutPage && (
+                  <button
+                    type="button"
+                    className="modal-fullpage-btn"
+                    style={{ marginTop: 'var(--space-sm)' }}
+                    onClick={() => {
+                      setIsOpen(false);
+                      onOpenCheckoutPage();
+                    }}
+                  >
+                    Open Full Checkout Page →
+                  </button>
+                )}
               </>
             ) : (
               <button

@@ -13,6 +13,12 @@ import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
 import SearchModal from './components/SearchModal';
 import InfoModal from './components/InfoModal';
+import CollectionsPage from './pages/CollectionsPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import LookbookPage from './pages/LookbookPage';
+import AboutPage from './pages/AboutPage';
+import WishlistPage from './pages/WishlistPage';
+import CheckoutPage from './pages/CheckoutPage';
 
 // Toast notification system
 function ToastManager() {
@@ -42,11 +48,33 @@ function ToastManager() {
 }
 
 function AppContent() {
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname || '/');
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeSection, setActiveSection] = useState('top');
   const [modalProduct, setModalProduct] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [infoPageKey, setInfoPageKey] = useState(null);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(window.location.pathname || '/');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigatePage = useCallback((path) => {
+    if (path !== window.location.pathname) {
+      window.history.pushState({}, '', path);
+    }
+    setCurrentPath(path);
+    if (path === '/new-arrivals') {
+      setActiveFilter('New Arrivals');
+    } else if (path === '/collections') {
+      setActiveFilter((prev) => (prev === 'New Arrivals' ? 'All' : prev));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const scrollToElement = useCallback((id) => {
     if (id === 'top') {
@@ -62,39 +90,74 @@ function AppContent() {
   const handleSelectCategory = useCallback(
     (category) => {
       setActiveFilter(category);
-      scrollToElement('collections');
+      if (currentPath === '/') {
+        scrollToElement('collections');
+      } else {
+        navigatePage(category === 'New Arrivals' ? '/new-arrivals' : '/collections');
+      }
     },
-    [scrollToElement]
+    [currentPath, navigatePage, scrollToElement]
   );
 
   const handleNavigate = useCallback(
     (target) => {
-      switch (target) {
-        case 'collections':
-          setActiveFilter('All');
-          scrollToElement('collections');
-          break;
-        case 'new-arrivals':
-          setActiveFilter('New Arrivals');
-          scrollToElement('collections');
-          break;
-        case 'lookbook':
-          scrollToElement('editorial');
-          break;
-        case 'about':
-          scrollToElement('about');
-          break;
-        case 'top':
-        default:
+      if (target === 'top') {
+        if (currentPath !== '/') {
+          navigatePage('/');
+        } else {
           scrollToElement('top');
-          break;
+        }
+        return;
+      }
+
+      if (currentPath === '/') {
+        switch (target) {
+          case 'collections':
+            setActiveFilter('All');
+            scrollToElement('collections');
+            break;
+          case 'new-arrivals':
+            setActiveFilter('New Arrivals');
+            scrollToElement('collections');
+            break;
+          case 'lookbook':
+            scrollToElement('editorial');
+            break;
+          case 'about':
+            scrollToElement('about');
+            break;
+          default:
+            scrollToElement('top');
+            break;
+        }
+      } else {
+        switch (target) {
+          case 'collections':
+            setActiveFilter('All');
+            navigatePage('/collections');
+            break;
+          case 'new-arrivals':
+            setActiveFilter('New Arrivals');
+            navigatePage('/new-arrivals');
+            break;
+          case 'lookbook':
+            navigatePage('/lookbook');
+            break;
+          case 'about':
+            navigatePage('/about');
+            break;
+          default:
+            navigatePage('/');
+            break;
+        }
       }
     },
-    [scrollToElement]
+    [currentPath, navigatePage, scrollToElement]
   );
 
-  // Scroll-spy to highlight the active header link
+  // Scroll-spy on home page to highlight the active header link
   useEffect(() => {
+    if (currentPath !== '/') return;
     const sections = [
       { id: 'about', nav: 'about' },
       { id: 'editorial', nav: 'lookbook' },
@@ -118,17 +181,55 @@ function AppContent() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPath]);
 
-  return (
-    <div className="page-enter">
-      <Navbar
-        activeSection={activeSection}
-        activeFilter={activeFilter}
-        onNavigate={handleNavigate}
-        onOpenSearch={() => setSearchOpen(true)}
-      />
-      <main>
+  const renderMain = () => {
+    if (currentPath === '/collections' || currentPath === '/new-arrivals') {
+      return (
+        <CollectionsPage
+          initialFilter={currentPath === '/new-arrivals' ? 'New Arrivals' : activeFilter}
+          onFilterChange={(cat) => {
+            setActiveFilter(cat);
+            if (currentPath === '/new-arrivals' && cat !== 'New Arrivals') {
+              window.history.replaceState({}, '', '/collections');
+              setCurrentPath('/collections');
+            }
+          }}
+          onOpenProduct={setModalProduct}
+          onOpenPage={navigatePage}
+        />
+      );
+    }
+
+    if (currentPath.startsWith('/product/')) {
+      const productId = currentPath.replace('/product/', '');
+      return (
+        <ProductDetailPage
+          productId={productId}
+          onNavigatePage={navigatePage}
+          onOpenInfo={setInfoPageKey}
+        />
+      );
+    }
+
+    if (currentPath === '/lookbook') {
+      return <LookbookPage onNavigatePage={navigatePage} />;
+    }
+
+    if (currentPath === '/about') {
+      return <AboutPage onNavigatePage={navigatePage} />;
+    }
+
+    if (currentPath === '/wishlist') {
+      return <WishlistPage onNavigatePage={navigatePage} />;
+    }
+
+    if (currentPath === '/checkout') {
+      return <CheckoutPage onNavigatePage={navigatePage} />;
+    }
+
+    return (
+      <>
         <Hero
           onShopCollection={() => handleNavigate('collections')}
           onViewLookbook={() => handleNavigate('lookbook')}
@@ -138,21 +239,40 @@ function AppContent() {
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
           onOpenProduct={setModalProduct}
+          onNavigatePage={navigatePage}
         />
-        <EditorialSection onSelectCategory={handleSelectCategory} />
-        <StatsBar />
+        <EditorialSection
+          onSelectCategory={handleSelectCategory}
+          onNavigatePage={navigatePage}
+        />
+        <StatsBar onNavigatePage={navigatePage} />
         <Newsletter />
-      </main>
+      </>
+    );
+  };
+
+  return (
+    <div className="page-enter">
+      <Navbar
+        currentPath={currentPath}
+        activeSection={activeSection}
+        activeFilter={activeFilter}
+        onNavigate={handleNavigate}
+        onNavigatePage={navigatePage}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
+      <main>{renderMain()}</main>
       <Footer
         onSelectCategory={handleSelectCategory}
         onNavigate={handleNavigate}
         onOpenInfo={setInfoPageKey}
       />
-      <CartDrawer />
+      <CartDrawer onOpenCheckoutPage={() => navigatePage('/checkout')} />
       {modalProduct && (
         <ProductModal
           product={modalProduct}
           onClose={() => setModalProduct(null)}
+          onViewFullPage={navigatePage}
         />
       )}
       <SearchModal

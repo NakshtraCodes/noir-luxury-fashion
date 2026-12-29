@@ -1,4 +1,4 @@
-export default function StatsBar() {
+export default function StatsBar({ onNavigatePage }) {
   const stats = [
     { number: '12+', label: 'Years of Craft', sub: 'Since 2014' },
     { number: '40K+', label: 'Happy Clients', sub: 'Across 28 countries' },
@@ -17,6 +17,16 @@ export default function StatsBar() {
           <p className="about-intro__copy">
             Founded in 2014, NOIR is dedicated to monochromatic restraint — garments sculpted in small runs from certified merino, double-faced wool, and liquid silk.
           </p>
+          {onNavigatePage && (
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ marginTop: 'var(--space-lg)' }}
+              onClick={() => onNavigatePage('/about')}
+            >
+              Read Our Story
+            </button>
+          )}
         </div>
 
         <div className="stats-grid">

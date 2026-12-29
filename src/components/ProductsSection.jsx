@@ -5,6 +5,7 @@ export default function ProductsSection({
   activeFilter,
   onFilterChange,
   onOpenProduct,
+  onNavigatePage,
 }) {
   const filtered = filterProducts(products, activeFilter);
 
@@ -32,9 +33,9 @@ export default function ProductsSection({
           <button
             type="button"
             className="section-link"
-            onClick={() => onFilterChange('All')}
+            onClick={() => onNavigatePage('/collections')}
           >
-            View All ({products.length})
+            Full Catalogue ({products.length})
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>

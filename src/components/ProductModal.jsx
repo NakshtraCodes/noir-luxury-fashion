@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useCart } from '../context/useCart';
 
-export default function ProductModal({ product, onClose }) {
+export default function ProductModal({ product, onClose, onViewFullPage }) {
   const { addItem } = useCart();
   const [selectedSize, setSelectedSize] = useState(product.sizes[1] || product.sizes[0]);
 
@@ -88,15 +88,29 @@ export default function ProductModal({ product, onClose }) {
             </div>
           </div>
 
-          {/* Add to Cart */}
-          <button
-            type="button"
-            className="modal-add-btn"
-            onClick={handleAdd}
-            id={`modal-add-${product.id}`}
-          >
-            Add to Cart — ₹{product.price}
-          </button>
+          {/* Add to Cart + Full Page */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', marginTop: 'auto' }}>
+            <button
+              type="button"
+              className="modal-add-btn"
+              onClick={handleAdd}
+              id={`modal-add-${product.id}`}
+            >
+              Add to Cart — ₹{product.price}
+            </button>
+            {onViewFullPage && (
+              <button
+                type="button"
+                className="modal-fullpage-btn"
+                onClick={() => {
+                  onClose();
+                  onViewFullPage(`/product/${product.id}`);
+                }}
+              >
+                View Full Product Details →
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

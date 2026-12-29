@@ -1,25 +1,24 @@
 # NOIR — Luxury Monochromatic Fashion E-Commerce
 
-A minimalist, black-and-white luxury fashion e-commerce web application built with **React 19** and **Vite 8**. Designed around an editorial aesthetic with smooth scroll-based navigation, live product search, category filtering, product quick-view modals, a persistent shopping bag, and an interactive checkout flow.
+A minimalist, black-and-white luxury fashion e-commerce web application built with **React 19** and **Vite 8**. Designed around an editorial aesthetic with smooth scroll-based navigation on the home storefront, dedicated multi-page routes, live product search, category & size filtering, product detail pages, a persistent shopping bag & wishlist, and a complete checkout flow.
 
 ## Live Deployment
 
 > **Netlify URL:** _Pending deployment — will be updated immediately after Netlify deploy_
 
-## Features
+## Pages & Routes
 
-- **Scroll-Based Header & Scroll-Spy Navigation**: Fixed glassmorphism navbar with smooth scrolling to **Collections**, **New Arrivals**, **Lookbook**, and **About**, plus active-section highlighting and mobile drawer menu.
-- **Interactive Product Catalogue**: Filter by *All*, *New Arrivals*, *Tops*, *Bottoms*, *Outerwear*, *Tailoring*, *Dresses*, and *Sale*, with quick-size selection, wishlist toggling, and hover quick-add.
-- **Live Search Overlay**: Instant filtering across product names, categories, and descriptions with category shortcut chips.
-- **Product Detail Modal**: High-contrast editorial modal with full garment descriptions, size selection, and keyboard `Escape` support.
-- **Editorial Lookbook Grid**: Clickable styled stories (*Evening Wear*, *Power Dressing*, *Outerwear*) that jump directly to the matching product category.
-- **Persistent Cart & Checkout Drawer**: Slide-over bag backed by `localStorage` with quantity controls, free-shipping progress above ₹5,000, and a complete simulated checkout & order confirmation flow.
-- **Brand Info & Support Modals**: Interactive Size Guide table, Shipping & Returns, Garment Care Guide, Stockists, FAQ, and Legal pages.
-- **Project Documentation**: Includes [Project_Report.pdf](./Project_Report.pdf) documenting the architecture and design.
+- `/` — **Home Storefront**: Full-viewport editorial hero, announcement ticker, filterable collection preview, styled stories lookbook, brand story & stats, and newsletter signup.
+- `/collections` & `/new-arrivals` — **Catalogue Pages**: Expanded 8-piece collection with category tabs, size filter pills (`XS`–`XL`), and price/newest sorting.
+- `/product/:id` — **Product Detail Page**: Studio imagery, composition/fit/care tabs, size guide modal, wishlist toggle, and related pieces.
+- `/lookbook` — **Editorial Lookbook**: Four Autumn / Winter 2026 visual chapters with direct links to featured garments.
+- `/about` — **Maison NOIR**: Brand philosophy pillars, sustainability metrics, and flagship atelier locations.
+- `/wishlist` — **Saved Pieces**: `localStorage`-persisted wishlist with one-click move-to-bag.
+- `/checkout` — **Studio Checkout**: Full-page shipping & payment form with live order summary and confirmation reference (also available inside the slide-over cart drawer).
 
 ## Tech Stack
 
-- **Frontend:** React 19, React Context API
+- **Frontend:** React 19, React Context API, History API SPA Routing
 - **Build Tool:** Vite 8
 - **Linting:** Oxlint
 - **Styling:** Vanilla CSS with custom properties (`src/index.css`)
@@ -49,10 +48,11 @@ npm run preview
 │   ├── hero.jpg           # Editorial hero photography
 │   └── p1.jpg – p5.jpg    # Curated product photography
 ├── src/
-│   ├── components/        # Navbar, Hero, Ticker, ProductsSection, SearchModal, CartDrawer, etc.
+│   ├── components/        # Navbar, Hero, Ticker, ProductsSection, SearchModal, CartDrawer, InfoModal, Footer
 │   ├── context/           # Cart & wishlist state with localStorage persistence
-│   ├── data/              # Product catalogue & brand info modals
-│   ├── App.jsx            # Scroll-spy, section navigation, and layout orchestration
+│   ├── data/              # Product catalogue & brand info content
+│   ├── pages/             # CollectionsPage, ProductDetailPage, LookbookPage, AboutPage, WishlistPage, CheckoutPage
+│   ├── App.jsx            # SPA router, scroll-spy, and layout orchestration
 │   ├── index.css          # Monochromatic design system
 │   └── main.jsx           # Application entry point
 ├── netlify.toml           # Netlify build & SPA redirect configuration
